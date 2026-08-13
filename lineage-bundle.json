@@ -1,0 +1,37 @@
+{
+  "eventType": "COMPLETE",
+  "eventTime": "2026-08-13T00:00:00Z",
+  "run": {
+    "runId": "bootstrap-career-data-processing",
+    "facets": {
+      "career.flowprint": {
+        "traceId": "bootstrap-career-data-processing"
+      }
+    }
+  },
+  "job": {
+    "namespace": "career.modules",
+    "name": "career-data-processing"
+  },
+  "inputs": [
+    {
+      "namespace": "career",
+      "name": "requirements-v2"
+    }
+  ],
+  "outputs": [
+    {
+      "namespace": "career.modules",
+      "name": "ingest-validation"
+    },
+    {
+      "namespace": "career.modules",
+      "name": "normalize-enrich"
+    },
+    {
+      "namespace": "career.modules",
+      "name": "etl-data-quality"
+    }
+  ],
+  "producer": "https://github.com/ndndndn1/career-data-processing"
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "career-data-processing",
+  "modules": [
+    {
+      "id": "ingest-validation",
+      "entrypoint": "POST /v1/run"
+    },
+    {
+      "id": "normalize-enrich",
+      "entrypoint": "POST /v1/run"
+    },
+    {
+      "id": "etl-data-quality",
+      "entrypoint": "POST /v1/run"
+    }
+  ],
+  "contracts": {
+    "run": "career-service-core/contracts-core@1.0.0",
+    "lineage": "OpenLineage 2.0.2"
+  },
+  "data_policy": "public-safe synthetic inputs only"
+}
