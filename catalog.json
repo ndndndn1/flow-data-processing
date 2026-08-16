@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.1.0",
+  "package_version": "0.2.0",
+  "repository": "flow-data-processing",
+  "modules": [
+    {
+      "id": "ingest-validation",
+      "module_ref": "flow-data-processing/ingest-validation@0.2.0",
+      "version": "0.2.0",
+      "schema_version": "1.1.0",
+      "entrypoint": "POST /v1/run",
+      "input_ports": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": true
+            }
+          },
+          "required_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "output_ports": {
+        "type": "object",
+        "properties": {
+          "accepted": {
+            "type": "integer"
+          },
+          "rejected": {
+            "type": "integer"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer"
+                },
+                "missing": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "index",
+                "missing"
+              ]
+            }
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "accepted",
+          "rejected",
+          "errors"
+        ]
+      },
+      "schema_hash": "sha256:9ac9424275ec0c49c76323cd170c95b641ad1cfb0ac83aaee778bbb6a079ca5b"
+    },
+    {
+      "id": "normalize-enrich",
+      "module_ref": "flow-data-processing/normalize-enrich@0.2.0",
+      "version": "0.2.0",
+      "schema_version": "1.1.0",
+      "entrypoint": "POST /v1/run",
+      "input_ports": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "output_ports": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": true
+            }
+          },
+          "normalized": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "records",
+          "normalized"
+        ]
+      },
+      "schema_hash": "sha256:4e2b10d36de469f710b3c6d8f21089aac3e43a2fcb0eb84729f357f530fc880d"
+    },
+    {
+      "id": "etl-data-quality",
+      "module_ref": "flow-data-processing/etl-data-quality@0.2.0",
+      "version": "0.2.0",
+      "schema_version": "1.1.0",
+      "entrypoint": "POST /v1/run",
+      "input_ports": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": true
+            }
+          },
+          "key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "output_ports": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "integer"
+          },
+          "missing_values": {
+            "type": "integer"
+          },
+          "duplicate_rows": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "rows",
+          "missing_values",
+          "duplicate_rows"
+        ]
+      },
+      "schema_hash": "sha256:229ee323c05021a45417ecbeb02e71bb7aad018d8458389364d3f7ed69af1cbb"
+    }
+  ]
+}
